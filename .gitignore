@@ -1,0 +1,17 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# PyTorch/TensorBoard logs and checkpoints
+checkpoints/
+outputs/logs/
+.ipynb_checkpoints/
+
+# Datasets, audio files, and cached features
+data/
+scratch/
+
+# OS files
+.DS_Store
+Thumbs.db
