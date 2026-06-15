@@ -143,6 +143,18 @@ def load_deepfake_detector_model(model_name="resnet18d"):
         model.eval()
         return model, "success"
     except Exception as e:
+        # Fallback to CPU if GPU fails (e.g., CUDA OOM)
+        if "cuda" in str(device):
+            try:
+                cpu_device = torch.device("cpu")
+                model = get_model(model_name, pretrained=False)
+                checkpoint = torch.load(checkpoint_path, map_location=cpu_device, weights_only=False)
+                model.load_state_dict(checkpoint["model_state_dict"])
+                model.to(cpu_device)
+                model.eval()
+                return model, "success (fallback to CPU)"
+            except Exception as cpu_err:
+                return None, f"Error loading model on GPU ({e}) and CPU ({cpu_err})"
         return None, f"Error loading model: {e}"
 
 # App Banner Header
@@ -163,10 +175,10 @@ with st.sidebar:
     st.markdown("### Model Configuration")
     st.write(f"**Detector Architecture:** `{model_name}`")
     
-    if load_status == "success":
-        st.success("Model loaded successfully!")
+    if load_status and "success" in load_status:
+        st.success(f"Model loaded successfully! ({'GPU' if 'fallback' not in load_status else 'CPU Fallback'})")
     else:
-        st.warning("Model training in progress. Using fallback or awaiting best checkpoint.")
+        st.warning(f"Model load status: {load_status}")
         
     st.markdown("---")
     st.markdown("### Security Policy")
@@ -270,7 +282,7 @@ with col_right:
             # Run prediction and log latency
             start_time = time.time()
             with st.spinner("Decoding audio and running deep neural network..."):
-                device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+                device = next(model.parameters()).device
                 # Using sliding window prediction helper
                 result = predict_audio_file(target_file, model, device, threshold=0.0001)
             latency = time.time() - start_time
