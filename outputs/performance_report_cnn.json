@@ -1,0 +1,27 @@
+{
+    "model_name": "cnn",
+    "checkpoint": "/mnt/home2/home/aashanvit_kj/projects/deepfake_audio_detection/checkpoints/best_model_cnn.pt",
+    "metrics_at_0.5": {
+        "accuracy": 0.5651704790677601,
+        "f1_score": 0.26055045871559634,
+        "genuine_accuracy": 1.0,
+        "deepfake_accuracy": 0.14978902953586498,
+        "eer": 0.06991508997927567,
+        "tn": 2264,
+        "fp": 0,
+        "fn": 2015,
+        "tp": 355
+    },
+    "metrics_at_opt_threshold": {
+        "accuracy": 0.9300820025895554,
+        "f1_score": 0.9315300084530854,
+        "genuine_accuracy": 0.9302120141342756,
+        "deepfake_accuracy": 0.929957805907173,
+        "eer": 0.06991508997927567,
+        "tn": 2106,
+        "fp": 158,
+        "fn": 166,
+        "tp": 2204
+    },
+    "optimal_threshold": 0.0003030756488442421
+}

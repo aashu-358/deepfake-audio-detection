@@ -1,0 +1,27 @@
+{
+    "model_name": "efficientnet_b0",
+    "checkpoint": "/mnt/home2/home/aashanvit_kj/projects/deepfake_audio_detection/checkpoints/best_model_efficientnet_b0.pt",
+    "metrics_at_0.5": {
+        "accuracy": 0.5146741476046612,
+        "f1_score": 0.09714973906061823,
+        "genuine_accuracy": 1.0,
+        "deepfake_accuracy": 0.0510548523206751,
+        "eer": 0.07811964187204606,
+        "tn": 2264,
+        "fp": 0,
+        "fn": 2249,
+        "tp": 121
+    },
+    "metrics_at_opt_threshold": {
+        "accuracy": 0.9218817436340095,
+        "f1_score": 0.9234995773457312,
+        "genuine_accuracy": 0.9218197879858657,
+        "deepfake_accuracy": 0.9219409282700421,
+        "eer": 0.07811964187204606,
+        "tn": 2087,
+        "fp": 177,
+        "fn": 185,
+        "tp": 2185
+    },
+    "optimal_threshold": 1.8494341474939446e-11
+}

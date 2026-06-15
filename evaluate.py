@@ -99,15 +99,15 @@ def main():
     print("="*50)
     
     # Save plots
-    cm_path = os.path.join(config.FIGURES_DIR, "confusion_matrix.png")
-    roc_path = os.path.join(config.FIGURES_DIR, "roc.png")
+    cm_path = os.path.join(config.FIGURES_DIR, f"confusion_matrix_{args.model}.png")
+    roc_path = os.path.join(config.FIGURES_DIR, f"roc_{args.model}.png")
     
     print(f"Saving plots to {config.FIGURES_DIR}...")
     plot_confusion_matrix(metrics_opt["confusion_matrix"], cm_path)
     plot_roc_curve(all_labels, all_probs, metrics_opt["eer"], roc_path)
     
     # Save metrics CSV
-    csv_path = os.path.join(config.OUTPUT_DIR, "metrics.csv")
+    csv_path = os.path.join(config.OUTPUT_DIR, f"metrics_{args.model}.csv")
     print(f"Saving metrics to {csv_path}...")
     with open(csv_path, "w", newline="") as f:
         writer = csv.writer(f)
@@ -129,7 +129,7 @@ def main():
         "optimal_threshold": float(optimal_threshold)
     }
     
-    report_path = os.path.join(config.OUTPUT_DIR, "performance_report.json")
+    report_path = os.path.join(config.OUTPUT_DIR, f"performance_report_{args.model}.json")
     with open(report_path, "w") as f:
         json.dump(report, f, indent=4)
         

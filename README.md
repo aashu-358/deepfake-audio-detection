@@ -8,24 +8,30 @@ Our system employs a pretrained **ResNet18d** backbone optimized with **Log-Mel 
 
 ## 📊 Performance Report (Evaluation Set)
 
-Our final model was evaluated on the complete test dataset (consisting of **4,634 speech recordings**). Below are the primary and secondary evaluation metrics achieved:
+Our models were evaluated on the complete test dataset (consisting of **4,634 speech recordings**). All three architectures exceeded the baseline project requirements (Overall Accuracy $\ge$ 80%, Equal Error Rate $\le$ 12%):
 
-| Metric | Target | Achieved | Status |
-| :--- | :--- | :--- | :--- |
-| **Equal Error Rate (EER)** | **≤ 12.00%** | **2.24%** | **PASSED** ✅ |
-| **Overall Accuracy** | **≥ 80.00%** | **97.76%** | **PASSED** ✅ |
-| **F1-Score** | **≥ 80.00%** | **97.80%** | **PASSED** ✅ |
-| **Genuine Class Accuracy** | **≥ 75.00%** | **97.75%** | **PASSED** ✅ |
-| **Deepfake Class Accuracy** | **≥ 75.00%** | **97.76%** | **PASSED** ✅ |
+| Model Architecture | Equal Error Rate (EER) | Overall Accuracy | F1-Score | Genuine Class Accuracy | Deepfake Class Accuracy | Status |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **ResNet18d** *(Default Best)* | **2.24%** | **97.76%** | **97.80%** | **97.75%** | **97.76%** | **PASSED** ✅ |
+| **Custom VGG-like CNN** | **6.99%** | **93.01%** | **93.15%** | **93.02%** | **93.00%** | **PASSED** ✅ |
+| **EfficientNet-B0** | **7.81%** | **92.19%** | **92.35%** | **92.18%** | **92.19%** | **PASSED** ✅ |
 
-### Confusion Matrix
-- **True Genuine (Human):** 2,213 | **False Deepfake (Spoof):** 51
-- **False Genuine (Missed Spoof):** 53 | **True Deepfake (Spoof):** 2,317
+### Confusion Matrices (at optimal threshold)
+* **ResNet18d**:
+  - **True Genuine:** 2,213 | **False Deepfake:** 51
+  - **False Genuine:** 53 | **True Deepfake:** 2,317
+* **Custom VGG-like CNN**:
+  - **True Genuine:** 2,106 | **False Deepfake:** 158
+  - **False Genuine:** 166 | **True Deepfake:** 2,204
+* **EfficientNet-B0**:
+  - **True Genuine:** 2,087 | **False Deepfake:** 177
+  - **False Genuine:** 185 | **True Deepfake:** 2,185
 
 ### Visualization Plots
-The following evaluation plots are saved in the repository:
-1. **Confusion Matrix Plot:** `outputs/figures/confusion_matrix.png`
-2. **ROC Curve Plot:** `outputs/figures/roc.png`
+Evaluation plots for each model are saved in `outputs/figures/` with model suffixes:
+- **ResNet18d:** `confusion_matrix_resnet18d.png` and `roc_resnet18d.png`
+- **Custom CNN:** `confusion_matrix_cnn.png` and `roc_cnn.png`
+- **EfficientNet-B0:** `confusion_matrix_efficientnet_b0.png` and `roc_efficientnet_b0.png`
 
 ---
 
@@ -44,15 +50,26 @@ deepfake_audio_detection/
 │
 ├── checkpoints/                # Model checkpoints (.pt and JSON history)
 │   ├── best_model_resnet18d.pt
-│   ├── last_model_resnet18d.pt
-│   └── training_history_resnet18d.json
+│   ├── best_model_cnn.pt
+│   ├── best_model_efficientnet_b0.pt
+│   ├── training_history_resnet18d.json
+│   ├── training_history_cnn.json
+│   └── training_history_efficientnet_b0.json
 │
 ├── outputs/                    # Evaluation reports, metrics, and figures
 │   ├── figures/
-│   │   ├── confusion_matrix.png
-│   │   └── roc.png
-│   ├── metrics.csv
-│   └── performance_report.json
+│   │   ├── confusion_matrix_resnet18d.png
+│   │   ├── confusion_matrix_cnn.png
+│   │   ├── confusion_matrix_efficientnet_b0.png
+│   │   ├── roc_resnet18d.png
+│   │   ├── roc_cnn.png
+│   │   └── roc_efficientnet_b0.png
+│   ├── metrics_resnet18d.csv
+│   ├── metrics_cnn.csv
+│   ├── metrics_efficientnet_b0.csv
+│   ├── performance_report_resnet18d.json
+│   ├── performance_report_cnn.json
+│   └── performance_report_efficientnet_b0.json
 │
 ├── data/                       # Dataset directory (contains zip & extracted norm folder)
 │   └── for-norm/               # Extracted train/val/test splits
@@ -89,7 +106,24 @@ PYTHONPATH=. python -m unittest discover -s src/tests/
 
 ## 🚀 Execution Guide
 
-### 1. Standalone CLI Prediction
+### 1. Training the Models
+To train any of the models on the dataset (which automatically caches extracted Log-Mel Spectrogram features for maximum efficiency):
+```bash
+# General training command structure:
+PYTHONPATH=. python src/train.py --model [cnn/resnet18d/efficientnet_b0] --epochs 10 --batch_size 128
+
+# Examples:
+# To train the Custom CNN baseline:
+PYTHONPATH=. python src/train.py --model cnn --epochs 10 --batch_size 128
+
+# To train the ResNet18d default best model:
+PYTHONPATH=. python src/train.py --model resnet18d --epochs 10 --batch_size 128
+
+# To train the EfficientNet-B0 model:
+PYTHONPATH=. python src/train.py --model efficientnet_b0 --epochs 10 --batch_size 128
+```
+
+### 2. Standalone CLI Prediction
 You can test any new audio recording (WAV, MP3, FLAC, OGG) using the `predict.py` CLI tool:
 ```bash
 PYTHONPATH=. python predict.py path/to/your/audio.wav

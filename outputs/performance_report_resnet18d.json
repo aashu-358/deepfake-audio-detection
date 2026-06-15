@@ -1,0 +1,27 @@
+{
+    "model_name": "resnet18d",
+    "checkpoint": "/mnt/home2/home/aashanvit_kj/projects/deepfake_audio_detection/checkpoints/best_model_resnet18d.pt",
+    "metrics_at_0.5": {
+        "accuracy": 0.6124298662063012,
+        "f1_score": 0.389945652173913,
+        "genuine_accuracy": 1.0,
+        "deepfake_accuracy": 0.24219409282700421,
+        "eer": 0.02244468548254833,
+        "tn": 2264,
+        "fp": 0,
+        "fn": 1796,
+        "tp": 574
+    },
+    "metrics_at_opt_threshold": {
+        "accuracy": 0.9775571860164005,
+        "f1_score": 0.9780498100464331,
+        "genuine_accuracy": 0.9774734982332155,
+        "deepfake_accuracy": 0.9776371308016878,
+        "eer": 0.02244468548254833,
+        "tn": 2213,
+        "fp": 51,
+        "fn": 53,
+        "tp": 2317
+    },
+    "optimal_threshold": 6.635556201217696e-05
+}
