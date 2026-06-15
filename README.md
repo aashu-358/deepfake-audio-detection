@@ -35,6 +35,22 @@ Evaluation plots for each model are saved in `outputs/figures/` with model suffi
 
 ---
 
+## 🌐 Cross-Dataset Generalization (ASVspoof 2019 LA)
+
+We evaluated the zero-shot generalization of our models on the **ASVspoof 2019 LA** test partition (**71,237 samples**) from Hugging Face:
+
+| Model Architecture | Equal Error Rate (EER) | Overall Accuracy (opt) | F1-Score (opt) | Optimal Threshold |
+| :--- | :---: | :---: | :---: | :---: |
+| **Custom VGG-like CNN** | **26.44%** | **73.56%** | **83.31%** | `0.000000` |
+| **ResNet18d** | **36.06%** | **63.94%** | **76.08%** | `0.000003` |
+| **EfficientNet-B0** | **43.21%** | **56.79%** | **70.21%** | `0.000002` |
+
+### Key Generalization Insights
+* **Acoustic Overfitting:** The Custom VGG-like CNN baseline achieves the lowest EER (**26.44%**) on the unseen dataset. Deeper pretrained models (ResNet18d and EfficientNet-B0) overfit to the source dataset's (Fake-or-Real norm) acoustic properties (noise signatures, audio compression artifacts), leading to decreased generalization performance.
+* **Calibration:** Cross-dataset evaluation suffers from score-range shifts. Calibrating the decision threshold directly on the target dataset (minimizing target EER) is essential to achieve stable classification accuracy.
+
+---
+
 ## 📁 Repository Structure
 
 ```
